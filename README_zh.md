@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/benwu232/homebrew-tap"><img alt="Homebrew Cask" src="https://img.shields.io/badge/Homebrew-epicyclo-blue?logo=homebrew&style=flat-square" /></a>
   <a href="https://github.com/benwu232/Epicyclo/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/benwu232/Epicyclo?style=flat-square&color=orange&label=Release" /></a>
-  <img alt="操作系统" src="https://img.shields.io/badge/Platform-macOS%2013%2B-blue?logo=apple&style=flat-square" />
+  <img alt="操作系统" src="https://img.shields.io/badge/Platform-macOS%2014%2B-blue?logo=apple&style=flat-square" />
   <img alt="芯片架构" src="https://img.shields.io/badge/Architecture-Apple%20Silicon%20%7C%20Intel-success?style=flat-square" />
   <img alt="安全权限" src="https://img.shields.io/badge/Permissions-Zero%20Permissions-brightgreen?style=flat-square" />
   <img alt="官方公证" src="https://img.shields.io/badge/Security-Apple%20Notarized-green?logo=apple&style=flat-square" />
@@ -90,7 +90,7 @@ brew uninstall --zap epicyclo
 
 ### 硬件与系统要求
 
-- **操作系统**：macOS 13.0 (Ventura) 及以上版本（完美支持 macOS 14 Sonoma 与 macOS 15 Sequoia）。
+- **操作系统**：macOS 14.0 (Sonoma) 及以上版本。
 - **芯片架构**：通用二进制 Universal Binary（原生支持 Apple Silicon M1/M2/M3/M4 系列及 Intel 64位）。
 - **触控板设备**：MacBook 内置触控板或独立 Apple Magic Trackpad（妙控板）。
 - **权限依赖**：**0 系统权限依赖**（无需开启辅助功能、无需输入监控）。
@@ -200,7 +200,7 @@ Epicyclo 采用极简清爽的付费设计，无强制订阅，拒绝广告打�
 <details>
 <summary><b>支持 Magic Trackpad 外接触控板吗？</b></summary>
 <br>
-完美支持。无论是 MacBook 自带的触控板，还是桌面搭配的 Apple 妙控板（Magic Trackpad），只要系统为 macOS 13 (Ventura) 及以上版本均可无缝使用。
+完美支持。无论是 MacBook 自带的触控板，还是桌面搭配的 Apple 妙控板（Magic Trackpad），只要系统为 macOS 14 (Sonoma) 及以上版本均可无缝使用。
 </details>
 
 <details>

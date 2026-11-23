@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/benwu232/homebrew-tap"><img alt="Homebrew Cask" src="https://img.shields.io/badge/Homebrew-epicyclo-blue?logo=homebrew&style=flat-square" /></a>
   <a href="https://github.com/benwu232/Epicyclo/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/benwu232/Epicyclo?style=flat-square&color=orange&label=Release" /></a>
-  <img alt="Platform" src="https://img.shields.io/badge/Platform-macOS%2013%2B-blue?logo=apple&style=flat-square" />
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-macOS%2014%2B-blue?logo=apple&style=flat-square" />
   <img alt="Architecture" src="https://img.shields.io/badge/Architecture-Apple%20Silicon%20%7C%20Intel-success?style=flat-square" />
   <img alt="Permissions" src="https://img.shields.io/badge/Permissions-Zero%20Permissions-brightgreen?style=flat-square" />
   <img alt="Security" src="https://img.shields.io/badge/Security-Apple%20Notarized-green?logo=apple&style=flat-square" />
@@ -90,7 +90,7 @@ brew uninstall --zap epicyclo
 
 ### Hardware & System Requirements
 
-- **macOS**: macOS 13.0 (Ventura) or later (macOS 14 Sonoma & macOS 15 Sequoia fully supported).
+- **macOS**: macOS 14.0 (Sonoma) or later.
 - **Architecture**: Universal Binary (Apple Silicon M1/M2/M3/M4 & Intel 64-bit).
 - **Trackpad**: MacBook built-in trackpad or standalone Apple Magic Trackpad.
 - **Permissions**: **0 system permissions required** (no Accessibility, no Input Monitoring).
@@ -202,7 +202,7 @@ To achieve custom rotary dial gesture algorithms and direct hardware backlight c
 <details>
 <summary><b>Does it work with an external Magic Trackpad?</b></summary>
 <br>
-Yes, seamlessly. Whether using an integrated MacBook trackpad or a standalone Apple Magic Trackpad over Bluetooth or USB-C, Epicyclo delivers the same real-time responsiveness on macOS 13 (Ventura) and above.
+Yes, seamlessly. Whether using an integrated MacBook trackpad or a standalone Apple Magic Trackpad over Bluetooth or USB-C, Epicyclo delivers the same real-time responsiveness on macOS 14 (Sonoma) and above.
 </details>
 
 <details>
