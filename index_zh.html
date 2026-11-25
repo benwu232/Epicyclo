@@ -62,12 +62,13 @@
             <span class="gradient-text">唤醒沉睡在触控板里的旋钮</span><br><span class="hero-subtitle">&nbsp;三指轻旋：左调亮度，右控音量；目不离屏，指不离板。</span></h1>
 
           <div class="hero-actions" id="download">
-            <a href="https://github.com/benwu232/Epicyclo/releases/download/v1.0.11/Epicyclo_v1.0.11.dmg" class="btn btn-primary" id="heroDownloadBtn" download="" title="直接下载 Epicyclo_v1.0.11.dmg" style="padding:0 36px;height:52px">
+            <!-- 静态兜底指向 Gitee releases/latest 页面（永不过期）；JS 拿到最新版数据后升级为 Gitee 直链 DMG 并显示版本号 -->
+            <a href="https://gitee.com/benwu232/Epicyclo/releases/latest" class="btn btn-primary domestic-download-link" id="heroDownloadBtn" title="前往 Gitee Releases 下载最新版 Epicyclo" style="padding:0 36px;height:52px">
               <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"></path>
               </svg>
-              <span>免费下载 DMG</span>
-              <span class="mono" id="heroVersionTag" style="font-size:0.84em;opacity:0.85;margin-left:4px">(v1.0.11)</span>
+              <span>免费下载 DMG（国内源）</span>
+              <span class="mono" id="heroVersionTag" style="font-size:0.84em;opacity:0.85;margin-left:4px;display:none"></span>
             </a>
             <div class="hero-hw-req" role="note" aria-label="硬件需求">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,6 +79,9 @@
               <span>硬件要求：<b>MacBook 触控板</b> 或 <b>Apple 妙控板 (Magic Trackpad)</b> <span class="hw-os">· macOS 14+</span></span>
             </div>
           </div>
+          <p style="margin:-8px 0 18px 0;font-size:0.84rem;color:var(--ink-2)">
+            备用通道：<a class="github-fallback-download" href="https://github.com/benwu232/Epicyclo/releases/latest" title="前往 GitHub Releases 下载最新版 Epicyclo" style="color:var(--cyan);text-decoration:underline">GitHub Releases 下载 ↗</a>
+          </p>
 
           <div class="hero-trust-row">
             <span class="hero-trust-item">
@@ -109,7 +113,7 @@
           <p class="hero-meta">
             <span><b>永久免费版可用</b> + 每日 10 次 Premium 动效体验</span>
             <span>Universal 通用架构 · macOS 14+ · 约 7.4 MB</span>
-            <span id="versionMeta" style="display:inline-flex;align-items:center;gap:4px">最新发布：<b id="versionNumber" style="color:var(--cyan)">v1.0.11</b> · <a class="release-notes-link" href="https://github.com/benwu232/Epicyclo/releases" target="_blank" rel="noopener" style="text-decoration:underline">更新日志</a></span>
+            <span style="display:inline-flex;align-items:center;gap:4px"><span id="versionMeta" style="display:none">最新发布：<b id="versionNumber" style="color:var(--cyan)"></b> · </span><a class="release-notes-link" href="https://github.com/benwu232/Epicyclo/releases" target="_blank" rel="noopener" style="text-decoration:underline">更新日志</a></span>
           </p>
         </div>
 
@@ -155,7 +159,7 @@
                 </svg>
               </button>
 
-              <img id="videoThumbnail" src="https://img.youtube.com/vi/4AWLfFuUoUA/hqdefault.jpg" alt="Epicyclo 触控板手势实机演示" class="video-thumbnail" loading="lazy" onerror="this.onerror=null;this.src='assets/demo_thumbnail.jpg';">
+              <img id="videoThumbnail" src="assets/demo_thumbnail.jpg" alt="Epicyclo 触控板手势实机演示" class="video-thumbnail" loading="lazy" onerror="this.onerror=null;this.src='assets/demo_thumbnail.jpg';">
               <div class="video-overlay-tint"></div>
               <div class="video-play-btn" title="播放演示视频" aria-label="播放演示视频">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -166,8 +170,10 @@
             </div>
           </div>
           <div class="video-network-note">
-            <span>▶️ 实机手势演示（YouTube） · 若视频加载受阻，可前往</span>
-            <a id="videoExternalLink" href="https://youtu.be/4AWLfFuUoUA" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">YouTube 观看 ↗</a>
+            <span>▶️ 实机手势演示（Bilibili） · 若加载异常，可前往</span>
+            <a id="videoExternalLink" href="https://www.bilibili.com/video/BV1Rky1zjEWK" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">B 站观看高清版 ↗</a>
+            <span>·</span>
+            <a id="videoYoutubeLink" href="https://youtu.be/4AWLfFuUoUA" target="_blank" rel="noopener" style="color:var(--ink-2);text-decoration:underline">YouTube 备用 ↗</a>
           </div>
         </div>
       </div>
@@ -524,13 +530,16 @@
           告别繁冗寻找，拥抱纯粹本能。免费下载 Epicyclo，让触控板成为你 Mac 上最顺手的硬件中枢。
         </p>
         <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
-          <a href="https://github.com/benwu232/Epicyclo/releases/download/v1.0.11/Epicyclo_v1.0.11.dmg" class="btn btn-primary" style="height:54px;padding:0 34px" download="" title="直接下载 Epicyclo_v1.0.11.dmg">
+          <a href="https://gitee.com/benwu232/Epicyclo/releases/latest" class="btn btn-primary domestic-download-link" style="height:54px;padding:0 34px" title="前往 Gitee Releases 下载最新版 Epicyclo">
             免费下载 macOS 版 (.dmg)
           </a>
           <a href="https://benwu232.lemonsqueezy.com/checkout/buy/b0cc2a02-a466-4e4f-be09-2d57956056a3" target="_blank" rel="noopener" class="btn btn-secondary" style="height:54px">
             购买 Premium 终身授权
           </a>
         </div>
+        <p style="margin:14px 0 0 0;font-size:0.84rem;color:var(--ink-2)">
+          备用通道：<a class="github-fallback-download" href="https://github.com/benwu232/Epicyclo/releases/latest" title="前往 GitHub Releases 下载最新版 Epicyclo" style="color:var(--cyan);text-decoration:underline">从 GitHub Releases 下载 ↗</a>
+        </p>
         <div style="margin-top:22px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap">
           <span style="font-size:0.82rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;background:rgba(0,210,255,0.08);border:1px solid rgba(0,210,255,0.28);padding:4px 12px;border-radius:999px">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--cyan)"><rect x="2" y="4" width="20" height="16" rx="3" ry="3"></rect><line x1="2" y1="15" x2="22" y2="15"></line><line x1="12" y1="15" x2="12" y2="20"></line></svg>
@@ -597,79 +606,107 @@
   <!-- Scripts -->
   <script>
     // =========================================================================
-    // 1. GitHub Releases 最新版本与 DMG 动态同步 (30分钟 LocalStorage 缓存)
+    // 1. Gitee/GitHub Releases 最新版本与 DMG 直链动态同步 (30分钟 LocalStorage 缓存)
+    //    规则：Gitee 优先（国内可达），GitHub 兜底；接口全部失败时隐藏版本号，
+    //    按钮保持静态 releases/latest 页面链接（永不过期）
     // =========================================================================
     (function initReleaseDownload() {
       var CACHE_KEY = "ep_latest_release_cache";
       var CACHE_TIME_KEY = "ep_latest_release_time";
       var CACHE_TTL = 30 * 60 * 1000; // 30 分钟缓存
 
-      function applyReleaseData(data) {
-        if (!data || !data.tag_name) return;
-        var tagName = data.tag_name;
-        var dmgAsset = null;
-        if (data.assets && data.assets.length) {
-          for (var i = 0; i < data.assets.length; i++) {
-            var a = data.assets[i];
-            if (a.name && a.name.toLowerCase().endsWith(".dmg")) {
-              dmgAsset = a;
-              break;
-            }
-          }
-        }
-        var dmgUrl = dmgAsset ? dmgAsset.browser_download_url : null;
+      var GITEE_API = "https://gitee.com/api/v5/repos/benwu232/Epicyclo/releases/latest";
+      var GITHUB_API = "https://api.github.com/repos/benwu232/Epicyclo/releases/latest";
+      var GITHUB_DMG_PREFIX = "https://github.com/benwu232/Epicyclo/releases/download/";
 
-        // 1. 替换页面中所有下载按钮为最新直接下载链接
-        var downloadBtns = document.querySelectorAll('a[href*="github.com/benwu232/epicyclo/releases"], a[href*="github.com/benwu232/Epicyclo/releases"]');
-        downloadBtns.forEach(function(btn) {
-          if (btn.classList.contains("release-notes-link")) return;
-          if (dmgUrl) {
-            btn.href = dmgUrl;
+      function findDmgAsset(assets) {
+        if (!assets || !assets.length) return null;
+        for (var i = 0; i < assets.length; i++) {
+          var a = assets[i];
+          if (a.name && a.name.toLowerCase().endsWith(".dmg")) return a;
+        }
+        return null;
+      }
+
+      function applyReleaseData(giteeData, githubData) {
+        var giteeTag = giteeData && giteeData.tag_name ? giteeData.tag_name : null;
+        var githubTag = githubData && githubData.tag_name ? githubData.tag_name : null;
+        // 版本号以 Gitee 为最高优先，GitHub 兜底；两源都失败则不展示任何版本
+        var tagName = giteeTag || githubTag;
+        if (!tagName) return false;
+
+        // 1. 国内主按钮：Gitee API 提供直链 DMG 时升级；失败时保持 releases/latest 页面链接
+        var giteeDmg = giteeData ? findDmgAsset(giteeData.assets) : null;
+        if (giteeDmg && giteeDmg.browser_download_url) {
+          document.querySelectorAll(".domestic-download-link").forEach(function(btn) {
+            btn.href = giteeDmg.browser_download_url;
             btn.setAttribute("download", "");
-            btn.setAttribute("title", "直接下载 " + (dmgAsset.name || (tagName + " DMG")));
-          }
+            btn.setAttribute("title", "国内源直链下载 Epicyclo_" + tagName + ".dmg");
+          });
+        }
+
+        // 2. GitHub 备用链接：优先 GitHub API 直链，其次按已确认版本号推导
+        var githubAsset = githubData ? findDmgAsset(githubData.assets) : null;
+        var githubDmg = (githubAsset && githubAsset.browser_download_url)
+          ? githubAsset.browser_download_url
+          : GITHUB_DMG_PREFIX + tagName + "/Epicyclo_" + tagName + ".dmg";
+        document.querySelectorAll(".github-fallback-download").forEach(function(btn) {
+          btn.href = githubDmg;
+          btn.setAttribute("download", "");
+          btn.setAttribute("title", "从 GitHub Releases 下载 Epicyclo_" + tagName + ".dmg");
         });
 
-        // 2. 更新版本标识文本
+        // 3. 版本文案：仅在拿到真实最新版后显示
+        var verMeta = document.getElementById("versionMeta");
+        if (verMeta) verMeta.style.display = "inline";
         var heroVerTag = document.getElementById("heroVersionTag");
         if (heroVerTag) {
           heroVerTag.textContent = "(" + tagName + ")";
+          heroVerTag.style.display = "";
         }
         var verNum = document.getElementById("versionNumber");
-        if (verNum) {
-          verNum.textContent = tagName;
-        }
-        var verBadges = document.querySelectorAll(".ep-latest-version");
-        verBadges.forEach(function(el) {
-          el.textContent = tagName;
+        if (verNum) verNum.textContent = tagName;
+        return true;
+      }
+
+      function fetchJson(url) {
+        return fetch(url).then(function(res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
         });
       }
 
+      // 永不整体 reject 的并发包装（兼容不支持 Promise.allSettled 的旧浏览器）
+      function settled(promise) {
+        return promise.then(
+          function(value) { return value; },
+          function() { return null; }
+        );
+      }
+
+      // 30 分钟内优先使用缓存；旧格式/失效缓存自动回源
       try {
         var cached = localStorage.getItem(CACHE_KEY);
         var cachedTime = localStorage.getItem(CACHE_TIME_KEY);
-        var now = Date.now();
-        if (cached && cachedTime && (now - parseInt(cachedTime, 10)) < CACHE_TTL) {
-          applyReleaseData(JSON.parse(cached));
-          return;
+        if (cached && cachedTime && (Date.now() - parseInt(cachedTime, 10)) < CACHE_TTL) {
+          var rel = JSON.parse(cached);
+          if (applyReleaseData(rel.gitee, rel.github)) return;
         }
       } catch(e) {}
 
-      fetch("https://api.github.com/repos/benwu232/Epicyclo/releases/latest")
-        .then(function(res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function(data) {
+      // Gitee（国内直连、含直链资产）与 GitHub（备用链接基准）并发查询
+      Promise.all([settled(fetchJson(GITEE_API)), settled(fetchJson(GITHUB_API))]).then(function(pair) {
+        var giteeData = pair[0];
+        var githubData = pair[1];
+        if (applyReleaseData(giteeData, githubData)) {
           try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ gitee: giteeData, github: githubData }));
             localStorage.setItem(CACHE_TIME_KEY, Date.now().toString());
           } catch(e) {}
-          applyReleaseData(data);
-        })
-        .catch(function(err) {
-          console.warn("Using fallback releases link:", err);
-        });
+        } else {
+          console.warn("Release sync unavailable on both sources; version stays hidden.");
+        }
+      });
     })();
 
     // =========================================================================
@@ -749,7 +786,7 @@
     })();
 
     // =========================================================================
-    // 6. Demo 视频门面轮播系统 (Multi-Demo Carousel with Facade & YouTube Embed)
+    // 6. Demo 视频门面轮播系统 (Multi-Demo Carousel with Facade & Bilibili Embed)
     // =========================================================================
     (function initVideoCarousel() {
       var container = document.getElementById("videoContainer");
@@ -757,23 +794,26 @@
 
       var videos = [
         {
-          id: "4AWLfFuUoUA",
-          title: "epicyclo_demo1.mp4",
-          thumb: "https://img.youtube.com/vi/4AWLfFuUoUA/hqdefault.jpg",
+          bvid: "BV1Rky1zjEWK",
+          ytId: "4AWLfFuUoUA",
+          title: "Epicyclo-1",
+          thumb: "assets/demo_thumbnail.jpg",
           desc: "点击播放实机手势演示 · Demo 1",
           alt: "Epicyclo 触控板手势实机演示 1"
         },
         {
-          id: "6qk6JdfmSPY",
-          title: "epicyclo_demo2.mp4",
-          thumb: "https://img.youtube.com/vi/6qk6JdfmSPY/hqdefault.jpg",
+          bvid: "BV1oqy1zSE52",
+          ytId: "6qk6JdfmSPY",
+          title: "Epicyclo-2",
+          thumb: "assets/demo_thumbnail_2.jpg",
           desc: "点击播放实机手势演示 · Demo 2",
           alt: "Epicyclo 触控板手势实机演示 2"
         },
         {
-          id: "LIGHtcWG888",
-          title: "epicyclo_demo3.mp4",
-          thumb: "https://img.youtube.com/vi/LIGHtcWG888/hqdefault.jpg",
+          bvid: "BV1oiy1znE2S",
+          ytId: "LIGHtcWG888",
+          title: "Epicyclo - New way to control",
+          thumb: "assets/demo_thumbnail_3.jpg",
           desc: "点击播放实机手势演示 · Demo 3",
           alt: "Epicyclo 触控板手势实机演示 3"
         }
@@ -788,10 +828,15 @@
       var thumbEl = document.getElementById("videoThumbnail");
       var hintEl = document.getElementById("videoFrameHint");
       var externalLinkEl = document.getElementById("videoExternalLink");
+      var youtubeLinkEl = document.getElementById("videoYoutubeLink");
       var tabBtns = document.querySelectorAll(".video-tab-btn");
       var prevBtn = document.getElementById("videoPrevBtn");
       var nextBtn = document.getElementById("videoNextBtn");
       var podium = document.getElementById("trackpadPodium");
+
+      function renderVideoIframe(cur) {
+        container.innerHTML = '<iframe src="https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(cur.bvid) + '&page=1&high_quality=1&danmaku=0&autoplay=1" title="' + cur.title + '" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="width:100%;height:100%;border:none;display:block;"></iframe>';
+      }
 
       function updateActiveUI(idx) {
         currentIndex = idx;
@@ -799,7 +844,8 @@
 
         // 1. 更新顶部文件名与底部链接
         if (titleEl) titleEl.textContent = cur.title;
-        if (externalLinkEl) externalLinkEl.href = "https://youtu.be/" + cur.id;
+        if (externalLinkEl) externalLinkEl.href = "https://www.bilibili.com/video/" + cur.bvid;
+        if (youtubeLinkEl) youtubeLinkEl.href = "https://youtu.be/" + cur.ytId;
 
         // 2. 更新 Tab 状态
         tabBtns.forEach(function(btn, i) {
@@ -814,7 +860,7 @@
 
         // 3. 如果正在播放，直接无缝切到当前视频播放
         if (isPlaying) {
-          container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + cur.id + '?autoplay=1&mute=1&loop=1&playlist=' + cur.id + '&playsinline=1&rel=0&modestbranding=1" title="' + cur.title + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%;height:100%;border:none;display:block;"></iframe>';
+          renderVideoIframe(cur);
         } else {
           // 4. 未播放状态：更新封面与文案
           if (thumbEl) {
@@ -831,8 +877,7 @@
         isPlaying = true;
         stopAutoRotate();
         container.style.cursor = "default";
-        var cur = videos[currentIndex];
-        container.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + cur.id + '?autoplay=1&mute=1&loop=1&playlist=' + cur.id + '&playsinline=1&rel=0&modestbranding=1" title="' + cur.title + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%;height:100%;border:none;display:block;"></iframe>';
+        renderVideoIframe(videos[currentIndex]);
       }
 
       function stopAutoRotate() {

@@ -18,7 +18,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/benwu232/Epicyclo/releases/download/v1.0.6/Epicyclo_v1.0.6.dmg"><img alt="下载 macOS DMG" src="https://img.shields.io/badge/下载-macOS%20DMG%20(v1.0.6)-blue?logo=apple&style=for-the-badge" /></a>
+  <a href="https://gitee.com/benwu232/Epicyclo/releases/latest"><img alt="下载 macOS DMG（国内源）" src="https://img.shields.io/badge/下载-macOS%20DMG%20(国内源)-blue?logo=apple&style=for-the-badge" /></a>
+  <br>
+  <sub>备用通道：<a href="https://github.com/benwu232/Epicyclo/releases/latest">GitHub Releases 下载</a></sub>
 </p>
 
 <p align="center">
@@ -55,11 +57,11 @@
 一分钟直观感受 Mac 触控板上的拟真物理旋钮交互：
 
 <p align="center">
-  <a href="https://youtu.be/4AWLfFuUoUA">
+  <a href="https://www.bilibili.com/video/BV1Rky1zjEWK">
     <img src="assets/demo_thumbnail.jpg" alt="Epicyclo 三指旋钮操作演示" width="720" style="border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);">
   </a>
   <br>
-  <em>▶ 点击上方图片前往 YouTube 观看演示视频 (https://youtu.be/4AWLfFuUoUA)</em>
+  <em>▶ 点击上方图片前往 B 站观看演示视频（<a href="https://youtu.be/4AWLfFuUoUA">YouTube 备用</a>）</em>
 </p>
 
 ---
@@ -84,7 +86,7 @@ brew uninstall --zap epicyclo
 
 ### 方式二：直接下载 DMG 安装包
 
-1. 从 GitHub Releases 下载最新版 [`Epicyclo_v1.0.6.dmg`](https://github.com/benwu232/Epicyclo/releases/download/v1.0.6/Epicyclo_v1.0.6.dmg)。
+1. 从国内镜像 [Gitee Releases](https://gitee.com/benwu232/Epicyclo/releases/latest) 下载最新版 `Epicyclo` DMG 安装包（备用通道：[GitHub Releases](https://github.com/benwu232/Epicyclo/releases/latest)）。
 2. 双击打开磁盘镜像，将 `Epicyclo.app` 拖拽至系统的 `Applications`（应用程序）文件夹。
 3. 启动 Epicyclo 即可，常驻顶部菜单栏，开箱即用，无需任何复杂配置。
 
